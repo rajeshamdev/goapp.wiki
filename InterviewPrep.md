@@ -16,4 +16,16 @@ Different types of users in AWS:
 
 Users have either long term or temp credentials. Root and IAM users have longterm credentials.
 
+# EC2 pricing options:
+1. On-demand instances: pay for compute with no long-term commitments. Billing begins when the instance is running, stops when the instance is terminated state. The price per second for on-demand instance is fixed. Use cases: Deve/Test, Org need temporary instances for backup/recovery, data scientists need powerful compute for training ML etc.
+
+1. Reserved Instances (RIs): significant discount. 3 payment options: 
+      * all upfront
+      * Partial upfront
+      * No upfront
+
+1. Spot Instances: Take advantage of unused EC2 capacity in the AWS cloud. 90% discount compared to on-demand prices.
+
+
+
 
