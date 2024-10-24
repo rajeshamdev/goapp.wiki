@@ -28,7 +28,7 @@ Users have either long term or temp credentials. Root and IAM users have longter
 
 
 # ECS, EKS key differences
-but there are some differences.
+
 
 1. An EC2 instance with the ECS Agent installed and configured is called a container instance. In Amazon EKS, it is called a worker node.
 
