@@ -37,4 +37,30 @@ Users have either long term or temp credentials. Root and IAM users have longter
 1. While Amazon ECS runs on AWS native technology, Amazon EKS runs on top of Kubernetes.
 
 
+# K8
+
+k8 is portable, extensible, open source platform for managing containerized workloads and services.
+k8 provides a framework to run distributed systems resiliently. Some of the features are:
+
+1. **Service discovery and load balancing**: k8 can expose container using DNS name or using their own IP address. If traffic to a container is high, k8 is able to load balance and distribute network traffic so the deployment is stable.
+
+1. **Storage orchestration**: it can allow to mount a storage system of your choice, such as local storage, public cloud providers and more.
+
+1. **Automated rollouts and rollbacks**: you can describe the desired state for your deployed containers using k8, and it can change the actual state to the desired state at a controlled rate. Example: you can automate k8 to create new containers, remove existing containers and adopt all their resources to new containers.
+
+1. **Automatic bin packing**: You provide k8 with cluster of nodes to run containerized tasks. You tell how much CPU and memory each container needs. K8 can fit containers onto your nodes to make the best use of your resources.
+
+1. **Self-healing**: restarts failed containers, replaces containers, kills containers not responding to health checks, and does not advertise them to clients until they are ready to serve.
+
+1. **Secret and config management**: lets you store and manage sensitive info, such as passwords, OAuth tokens, and SSH keys.
+
+1. Batch execution: can manage batch and CI workloads, replacing containers that fail, if desired.
+
+1. **Horizontal scaling**: scale your application up and down with a simple command, with a UI, or automatically based on CPU.
+
+1. **IPv4/IPv6 dual stack**: allocation of ipv4 and ipv6 addresses to pods and services.
+
+1. **Designed for Extensibility**: add features to your k8 cluster without changing upstream source code.
+
+
 
