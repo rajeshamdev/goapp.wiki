@@ -54,7 +54,7 @@ k8 provides a framework to run distributed systems resiliently. Some of the feat
 
 1. **Secret and config management**: lets you store and manage sensitive info, such as passwords, OAuth tokens, and SSH keys.
 
-1. Batch execution: can manage batch and CI workloads, replacing containers that fail, if desired.
+1. **Batch execution**: can manage batch and CI workloads, replacing containers that fail, if desired.
 
 1. **Horizontal scaling**: scale your application up and down with a simple command, with a UI, or automatically based on CPU.
 
