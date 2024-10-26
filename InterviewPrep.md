@@ -62,5 +62,6 @@ k8 provides a framework to run distributed systems resiliently. Some of the feat
 
 1. **Designed for Extensibility**: add features to your k8 cluster without changing upstream source code.
 
-
+[overview of k8](https://kubernetes.io/docs/concepts/overview/)
+[kubectl](https://kubernetes.io/docs/reference/kubectl/)
 
