@@ -106,3 +106,4 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
     * cluster-level monitoring
     * Network plugins
 
+[Installing Kubernetes](https://ubuntu.com/kubernetes/install)
