@@ -91,4 +91,11 @@ The above is not an exhaustive list.
 
 1. **cloud-controller-manager**: Implements cloud-specific control logic.
 
+
 ## Node Components
+
+1. **kubelet**:
+
+1. **kube-proxy**:
+
+1. **container runtime**:
