@@ -87,15 +87,19 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
      * EndpointSlice controller: Populates EndpointSlice objects (to provide a link between Services and Pods).
      * ServiceAccount controller: Create default ServiceAccounts for new namespaces.
 
-The above is not an exhaustive list.
-
 1. **cloud-controller-manager**: Implements cloud-specific control logic.
 
 
 ## Node Components
 
-1. **kubelet**:
+1. **kubelet**: An agent that runs on each node in the cluster. It makes sure that containers are running in a pod. It takes a set of PodSpecs and ensures containers described in those PodSets are running and healthy.
 
-1. **kube-proxy**:
+1. **kube-proxy**: network-proxy that runs on each node in your cluster.
 
-1. **container runtime**:
+1. **container runtime**: It is responsible for managing the execution and lifecycle of containers within k8 environment. Supports container runtimes such as contained, CRI-O and others.
+
+## Addons
+
+Addons use Kubernetes resources ([DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset), [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), etc) to implement cluster features. Because these are providing cluster-level features, namespaced resources for addons belong within the kube-system namespace.
+
+
