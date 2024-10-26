@@ -66,3 +66,28 @@ k8 provides a framework to run distributed systems resiliently. Some of the feat
 
 [kubectl](https://kubernetes.io/docs/reference/kubectl/)
 
+
+# K8 Architecture Overview
+
+k8 consists of control plan and a cluster (set of worker machines, called nodes, that run containerized applications).
+
+The control plan manages the worker nodes and the pods in the cluster. In a production environment, control plane runs on multiple machines and a cluster runs multiple nodes, providing fault-tolerance and HA (high availability).
+
+## Control plane components
+
+1. **kube-apiserver**: It exposes the k8 API. It is the front-end for the k8 control plane. It is designed to scale horizontally. You can run several instances of kube-apiserver and balance traffic between them.
+
+1. **etcd**: Consistent and highly-available key value store for all cluster data.
+
+1. **kube-scheduler**: it watches for newly created pods with no assigned node, and selects a node for them to run on.
+
+1. **kube-controller-manager**: this component runs controller processes. There are many different types of controllers. Some examples of them are:
+     * Node controller: Responsible for noticing and responding when nodes go down.
+     * Job controller: Watches for Job objects that represent one-off tasks, then creates Pods to run those tasks to completion.
+     * EndpointSlice controller: Populates EndpointSlice objects (to provide a link between Services and Pods).
+     * ServiceAccount controller: Create default ServiceAccounts for new namespaces.
+
+The above is not an exhaustive list.
+
+
+
