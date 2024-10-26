@@ -89,5 +89,6 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
 
 The above is not an exhaustive list.
 
+1. **cloud-controller-manager**: Implements cloud-specific control logic.
 
-
+## Node Components
