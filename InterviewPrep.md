@@ -102,4 +102,13 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
 
 Addons use Kubernetes resources ([DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset), [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), etc) to implement cluster features. Because these are providing cluster-level features, namespaced resources for addons belong within the kube-system namespace.
 
+1. DNS
+
+1. Web UI
+
+1. container resource monitoring
+
+1. cluster-level monitoring
+
+1. Network plugins
 
