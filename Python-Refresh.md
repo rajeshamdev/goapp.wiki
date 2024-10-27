@@ -21,3 +21,11 @@ So lists can hold integers, strings, characters, functions, and pretty much any 
     print(another_list[1])  # 'Python'
     another_list[2]()  # 'Hello from foo()!'
 
+1. append(): Use this function to add a single element to the end of a list. This function works in O(1), constant time.
+
+1. insert(): Inserts element to the list. Use it like `list.insert(index, value)`. It works in O(n) time.
+
+1. remove(): Removes the given element at a given index. Use it like `list.remove(element)`.
+
+1. pop(): Removes the element at given index. If no index is given, then it removes the last element. So `list.pop()` would remove the last element.  
+
