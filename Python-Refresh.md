@@ -27,5 +27,7 @@ So lists can hold integers, strings, characters, functions, and pretty much any 
 
 1. remove(): Removes the given element at a given index. Use it like `list.remove(element)`.
 
-1. pop(): Removes the element at given index. If no index is given, then it removes the last element. So `list.pop()` would remove the last element.  
+1. pop(): Removes the element at given index. If no index is given, then it removes the last element. So `list.pop()` would remove the last element.
+
+1. reverse(): This function reverses the list. It can be used as list.reverse()
 
