@@ -31,3 +31,11 @@ So lists can hold integers, strings, characters, functions, and pretty much any 
 
 1. reverse(): This function reverses the list. It can be used as list.reverse()
 
+1. slicing: extract portion of list with `list[start:end]`. Here `start` and `end` indicate the starting and ending index of a list that is desired to be accessed.
+    * list[start:] means all elements from and including start index
+    * list[:end] means all elements until end (not including)
+    * list[:] means all numbers within the range
+
+1. stepped index: list[start:stop:step]. 
+
+
