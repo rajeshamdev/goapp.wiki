@@ -36,6 +36,10 @@ So lists can hold integers, strings, characters, functions, and pretty much any 
     * list[:end] means all elements until end (not including)
     * list[:] means all numbers within the range
 
-1. stepped index: list[start:stop:step]. 
+1. stepped index: list[start:stop:step].
+
+1. Initializing list elements: `arr[start:end] = [list, of, New, values]`.
+
+1. Deleting elements from a list: del list[index].
 
 
