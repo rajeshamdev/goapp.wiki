@@ -23,7 +23,9 @@ Answer: RDS provides automated backups that are enabled by default and retain ba
 **What is the difference between RDS and DynamoDB?**
 
 Answer: RDS is a relational database service that uses structured data with a fixed schema and supports complex queries via SQL. DynamoDB is a NoSQL database service designed for high scalability and flexibility, using key-value and document data models. RDS is suited for applications requiring ACID transactions, while DynamoDB excels in applications needing high throughput and low latency.
-Configuration and Management
+
+
+**Configuration and Management**
 
 
 **How do you scale an RDS instance?**
@@ -49,7 +51,9 @@ Answer: To connect to an RDS instance, you need the endpoint (DNS name), port (d
 **What is a read replica?**
 
 Answer: A read replica is a copy of the primary RDS database instance that can be used to offload read traffic. It is asynchronously replicated from the primary instance, allowing for horizontal scaling of read operations and improved performance for read-heavy workloads.
-Performance and Monitoring
+
+
+**Performance and Monitoring**
 
 
 **How do you monitor RDS performance?**
@@ -73,7 +77,9 @@ Answer: Best practices include:
 * Using appropriate instance types based on workload requirements.
 * Enabling query caching where applicable.
 * Scaling read replicas for read-heavy applications.
-* High Availability and Disaster Recovery
+
+
+**High Availability and Disaster Recovery**
 
 
 **What is Multi-AZ deployment in RDS?**
