@@ -76,9 +76,10 @@ Imagine you are managing an online banking application that uses an RDBMS like P
 
 In this case, the throughput of the database is 200 TPS, meaning it can handle 200 separate transactional operations every second without significant delays or errors.
 
-Factors Affecting RDBMS Throughput
-Database Design: A well-normalized schema can enhance performance, while poor design can lead to bottlenecks.
-Indexing: Properly indexed tables can significantly increase read throughput by reducing the time it takes to locate data.
-Hardware Resources: The CPU, memory, and storage type (SSD vs. HDD) can affect the overall throughput.
-Query Optimization: Efficient SQL queries that minimize resource usage can help increase throughput.
+**Factors Affecting RDBMS Throughput**
+
+1. Database Design: A well-normalized schema can enhance performance, while poor design can lead to bottlenecks.
+1. Indexing: Properly indexed tables can significantly increase read throughput by reducing the time it takes to locate data.
+1. Hardware Resources: The CPU, memory, and storage type (SSD vs. HDD) can affect the overall throughput.
+1. Query Optimization: Efficient SQL queries that minimize resource usage can help increase throughput.
 
