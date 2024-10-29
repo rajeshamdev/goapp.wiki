@@ -27,6 +27,7 @@ Answer: EKS consists of:
 
 
 **5. How are the control plane and worker nodes managed in EKS?**
+
 Answer: The control plane is fully managed by AWS, which handles tasks like patching and scaling. For worker nodes, you can use Amazon EC2 instances or managed node groups. You are responsible for managing the lifecycle of these nodes, but EKS provides options for auto-scaling and managed updates.
 
 **6. What networking options are available for EKS?**
