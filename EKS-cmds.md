@@ -32,5 +32,6 @@ kubectl get services
 kubectl describe pod nginx-676b6c5bbc-cxx5l (for debugging)
 
 
-
+kubectl delete service nginx
+kubectl delete deployment nginx
 
