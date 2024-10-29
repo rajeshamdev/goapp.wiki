@@ -14,8 +14,8 @@ Key Points about NoSQL Throughput:
 Let’s say you are using Amazon DynamoDB, a popular NoSQL database service. You have an application that requires high throughput for user profile updates and retrievals. Here’s how throughput would apply:
 
 **Provisioned Throughput:** You might provision your DynamoDB table with:
-* 100 Write Capacity Units (WCUs): This means the table can handle up to 100 write requests per second.
-* 200 Read Capacity Units (RCUs): This means the table can handle up to 200 read requests per second.
+* **100 Write Capacity Units (WCUs)**: This means the table can handle up to 100 write requests per second.
+* **200 Read Capacity Units (RCUs)**: This means the table can handle up to 200 read requests per second.
 
 If your application generates user profile updates at a peak rate of 150 writes per second and retrieves profiles at a rate of 250 reads per second, you might experience throttling unless you adjust your provisioned capacity.
 
