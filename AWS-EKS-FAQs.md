@@ -275,7 +275,7 @@ To allow existing AWS IAM user accounts to log in to your EKS cluster, you can c
 
 Steps to Allow IAM Users to Access EKS:
 
-**Create an IAM Policy for EKS Access:** Create an IAM policy that allows users to interact with the EKS cluster. This policy typically includes permissions for eks:DescribeCluster and other necessary actions.
+**1. Create an IAM Policy for EKS Access:** Create an IAM policy that allows users to interact with the EKS cluster. This policy typically includes permissions for eks:DescribeCluster and other necessary actions.
 
 Example policy JSON:
 
@@ -291,9 +291,9 @@ Example policy JSON:
     }
 
 
-**Attach the Policy to IAM Users:** Attach the policy to the IAM user accounts of your engineers. This grants them the necessary permissions to access the EKS cluster.
+**2. Attach the Policy to IAM Users:** Attach the policy to the IAM user accounts of your engineers. This grants them the necessary permissions to access the EKS cluster.
 
-**Update aws-auth ConfigMap**: To allow the IAM users to authenticate to the EKS cluster, you need to update the aws-auth ConfigMap. This maps IAM users to Kubernetes roles.
+**3. Update aws-auth ConfigMap**: To allow the IAM users to authenticate to the EKS cluster, you need to update the aws-auth ConfigMap. This maps IAM users to Kubernetes roles.
 
 Use the following command to get the current ConfigMap:
 
@@ -324,19 +324,19 @@ Update the ConfigMap to include entries for your engineers. The structure will l
 
 Replace <ACCOUNT_ID>, <YOUR-IAM-ROLE>, <K8S-USERNAME>, and <ENGINEER-USERNAME> with the appropriate values for your environment.
 
-**Apply the Updated ConfigMap:** Save your changes and apply the updated ConfigMap:
+**4. Apply the Updated ConfigMap:** Save your changes and apply the updated ConfigMap:
 
 
     kubectl apply -f aws-auth-config.yaml
 
-**Update kubeconfig:** Ensure that the engineers have their kubeconfig files updated to use their IAM credentials for authentication. They can do this with the following command:
+**5. Update kubeconfig:** Ensure that the engineers have their kubeconfig files updated to use their IAM credentials for authentication. They can do this with the following command:
 
     aws eks --region <REGION> update-kubeconfig --name <CLUSTER_NAME>
 
 
 Replace <REGION> and <CLUSTER_NAME> with the appropriate values.
 
-**Verify Access**: Have the engineers test their access by running a simple command like:
+**6. Verify Access**: Have the engineers test their access by running a simple command like:
 
     kubectl get nodes
 
