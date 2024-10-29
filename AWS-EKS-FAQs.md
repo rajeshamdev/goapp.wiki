@@ -269,3 +269,82 @@ Mitigation Strategies:
 * Containerize and Document: Maintain clear documentation and containerization practices to facilitate migration should you decide to switch providers.
 
 
+**33. How do you map existing IAM user account to EKS user account?**
+
+To allow existing AWS IAM user accounts to log in to your EKS cluster, you can configure Kubernetes Role-Based Access Control (RBAC) to map their IAM roles to Kubernetes roles. Here’s how to set it up:
+
+Steps to Allow IAM Users to Access EKS:
+
+**Create an IAM Policy for EKS Access:** Create an IAM policy that allows users to interact with the EKS cluster. This policy typically includes permissions for eks:DescribeCluster and other necessary actions.
+
+Example policy JSON:
+
+    {
+      "Version": "2012-10-17",
+      "Statement": [
+      {
+          "Effect": "Allow",
+          "Action": "eks:DescribeCluster",
+          "Resource": "*"
+      }
+      ]
+    }
+
+
+**Attach the Policy to IAM Users:** Attach the policy to the IAM user accounts of your engineers. This grants them the necessary permissions to access the EKS cluster.
+
+**Update aws-auth ConfigMap**: To allow the IAM users to authenticate to the EKS cluster, you need to update the aws-auth ConfigMap. This maps IAM users to Kubernetes roles.
+
+Use the following command to get the current ConfigMap:
+
+
+    kubectl get configmap aws-auth -n kube-system -o yaml
+
+
+Update the ConfigMap to include entries for your engineers. The structure will look like this:
+
+
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: aws-auth
+      namespace: kube-system
+    data:
+      mapRoles: |
+        - rolearn: arn:aws:iam::<ACCOUNT_ID>:role/<YOUR-IAM-ROLE>
+        username: <K8S-USERNAME>
+        groups:
+          - system:masters  # This gives full access; adjust as necessary
+      mapUsers: |
+        - userarn: arn:aws:iam::<ACCOUNT_ID>:user/<ENGINEER-USERNAME>
+        username: <K8S-USERNAME>
+        groups:
+          - system:masters  # Or other groups with limited access
+
+
+Replace <ACCOUNT_ID>, <YOUR-IAM-ROLE>, <K8S-USERNAME>, and <ENGINEER-USERNAME> with the appropriate values for your environment.
+
+**Apply the Updated ConfigMap:** Save your changes and apply the updated ConfigMap:
+
+
+    kubectl apply -f aws-auth-config.yaml
+
+**Update kubeconfig:** Ensure that the engineers have their kubeconfig files updated to use their IAM credentials for authentication. They can do this with the following command:
+
+    aws eks --region <REGION> update-kubeconfig --name <CLUSTER_NAME>
+
+
+Replace <REGION> and <CLUSTER_NAME> with the appropriate values.
+
+**Verify Access**: Have the engineers test their access by running a simple command like:
+
+    kubectl get nodes
+
+
+
+Notes
+* Permissions Management: Be cautious when granting permissions. Using system:masters gives full access to the cluster. You can create specific roles for limited access if needed.
+* Session Management: IAM users will authenticate using their AWS credentials, so make sure they have their AWS CLI configured correctly.
+* Audit and Monitoring: Regularly audit permissions and access to ensure compliance with security policies.
+
+
