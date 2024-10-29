@@ -22,5 +22,5 @@ If your application generates user profile updates at a peak rate of 150 writes 
 **Adjusting Throughput**
 
 If you notice that your application frequently exceeds the provisioned capacity, you could:
-* Increase the Provisioned Capacity: Adjust to 200 WCUs and 300 RCUs to accommodate the traffic.
-* Use Auto Scaling: Set up auto-scaling to dynamically adjust your throughput based on traffic patterns, helping to maintain performance during peak times without manual intervention.
+* **Increase the Provisioned Capacity:** Adjust to 200 WCUs and 300 RCUs to accommodate the traffic.
+* **Use Auto Scaling**: Set up auto-scaling to dynamically adjust your throughput based on traffic patterns, helping to maintain performance during peak times without manual intervention.
