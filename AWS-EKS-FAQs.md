@@ -322,7 +322,7 @@ Update the ConfigMap to include entries for your engineers. The structure will l
           - system:masters  # Or other groups with limited access
 
 
-Replace <ACCOUNT_ID>, <YOUR-IAM-ROLE>, <K8S-USERNAME>, and <ENGINEER-USERNAME> with the appropriate values for your environment.
+Replace `<ACCOUNT_ID>, <YOUR-IAM-ROLE>, <K8S-USERNAME>, and <ENGINEER-USERNAME>` with the appropriate values for your environment.
 
 **4. Apply the Updated ConfigMap:** Save your changes and apply the updated ConfigMap:
 
