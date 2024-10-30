@@ -82,3 +82,11 @@ Cleanup:
     $ kubectl get deployment
     No resources found in goapp namespace.
     $ 
+
+
+
+    $ kubectl get svc
+    NAME              TYPE           CLUSTER-IP      EXTERNAL-IP                                                               PORT(S)        AGE
+    backend-service   LoadBalancer   172.20.15.227   a407912141cc14bdfa959450fcaa1cc8-1210396609.us-east-2.elb.amazonaws.com   80:30368/TCP   16m
+    $ kubectl delete svc backend-service
+    service "backend-service" deleted
