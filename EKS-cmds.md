@@ -1,4 +1,17 @@
 
+**Create namespace:** Wait until the cluster is completely created.
+
+    kubectl create namespace goapp
+    kubectl get namespaces
+    NAME               STATUS   AGE
+    amazon-guardduty   Active   2m46s
+    default            Active   12m
+    goapp              Active   66s
+    kube-node-lease    Active   12m
+    kube-public        Active   12m
+    kube-system        Active   12m
+
+
 **Update cluster name in local config where kubectly is being executed:**
 
     aws eks update-kubeconfig --region <your-region> --name <your-cluster-name>
@@ -30,50 +43,27 @@
     aws eks delete-nodegroup --cluster-name k8cluster --nodegroup-name k8nodes
     
 
+**App Deployment:** create a deployment yaml then run 
 
-Create namespace: Wait until the cluster is completely created.
+    kubectl apply -f goapp-deply.yaml
 
-    kubectl create namespace goapp
-    kubectl get namespaces
-    NAME               STATUS   AGE
-    amazon-guardduty   Active   2m46s
-    default            Active   12m
-    goapp              Active   66s
-    kube-node-lease    Active   12m
-    kube-public        Active   12m
-    kube-system        Active   12m
+    if containers not starting:
+    kubectl get pods
+    kubectl describe pod <podname> or kubectl logs goapp-deployment-54496cdb6f-c578f -n goapp
 
+    create a backend service and apply
 
+    check deployment status:
+    kubectl get deployments
 
-kubectl get svc
+    get the service info:
+    kubectl get services
+    NAME              TYPE           CLUSTER-IP      EXTERNAL-IP                                                               PORT(S)        AGE
+    backend-service   LoadBalancer   172.20.15.227   a407912141cc14bdfa959450fcaa1cc8-1210396609.us-east-2.elb.amazonaws.com   80:30368/TCP   84s
 
-kubectl get nodes
-
-kubectl get pods
-
-kubectl get ing
-
-
-aws ec2 describe-subnets --query "Subnets[*].{ID:SubnetId,VpcId:VpcId,AZ:AvailabilityZone}" --output table
-
-aws eks create-nodegroup --cluster-name k8test --nodegroup-name k8-nodes --node-role arn:aws:iam::659725145702:role/eksClusterRole --subnets subnet-0681cff0f2e73ebe5 subnet-02bb16ace4e56da17 --scaling-config minSize=1,maxSize=3,desiredSize=2 --instance-types t2.medium
-
-aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <node-group-name>
-
-aws eks delete-nodegroup --cluster-name k8test --nodegroup-name k8-nodes
-
-kubectl create deployment nginx --image=nginx
-
-kubectl expose deployment nginx --type=LoadBalancer --port 80
-
-kubectl get deployments
-
-kubectl get services
-
-kubectl describe pod nginx-676b6c5bbc-cxx5l (for debugging)
-
-
-kubectl delete service nginx
-
-kubectl delete deployment nginx
+    Misc:
+    kubectl get svc
+    kubectl get nodes
+    kubectl get pods
+    kubectl get ing
 
