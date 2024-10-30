@@ -67,3 +67,18 @@
     kubectl get pods
     kubectl get ing
 
+
+
+Cleanup:
+
+
+    $ kubectl get deployment
+    NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+    goapp-deployment   2/2     2            2           44m
+
+    $ kubectl delete deployment goapp-deployment
+    deployment.apps "goapp-deployment" deleted
+
+    $ kubectl get deployment
+    No resources found in goapp namespace.
+    $ 
