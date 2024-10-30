@@ -1,8 +1,12 @@
-aws eks list-clusters
 
-aws eks describe-cluster --name <cluster-name>
+**Update cluster name in local config where kubectly is being executed:**
 
-aws eks --region <your-region> update-kubeconfig --name <your-cluster-name>
+    aws eks update-kubeconfig --region <your-region> --name <your-cluster-name>
+    aws eks list-clusters
+    aws eks describe-cluster --name <cluster-name>
+    aws eks describe-cluster --name k8cluster --query 'cluster.status'
+
+
 
 kubectl get svc
 
