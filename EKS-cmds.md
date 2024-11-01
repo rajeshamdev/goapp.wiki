@@ -121,6 +121,7 @@ Cleanup:
 
 **List Add-ons:**
 
+    aws eks list-addons --cluster-name k8cluster
     eksctl utils describe-addon-versions --kubernetes-version 1.30 | grep AddonName
 
 **Describe add-ons:**
