@@ -122,3 +122,7 @@ Cleanup:
 **List Add-ons:**
 
     eksctl utils describe-addon-versions --kubernetes-version 1.30 | grep AddonName
+
+**Describe add-ons:**
+
+    aws eks describe-addon-configuration --addon-name coredns --addon-version v1.11.3-eksbuild.1 --output json | jq .
