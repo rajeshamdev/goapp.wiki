@@ -117,3 +117,8 @@ Cleanup:
     kubectl get pods -n kube-system
     kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
     kubectl describe node
+
+
+**List Add-ons:**
+
+    eksctl utils describe-addon-versions --kubernetes-version 1.30 | grep AddonName
