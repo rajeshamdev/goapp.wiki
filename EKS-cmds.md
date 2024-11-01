@@ -16,6 +16,14 @@
 
     aws eks update-kubeconfig --region <your-region> --name <your-cluster-name>
     aws eks list-clusters
+
+
+
+
+
+
+
+
     aws eks describe-cluster --name <cluster-name>
     aws eks describe-cluster --name k8cluster --query 'cluster.status'
 
@@ -90,3 +98,27 @@ Cleanup:
     backend-service   LoadBalancer   172.20.15.227   a407912141cc14bdfa959450fcaa1cc8-1210396609.us-east-2.elb.amazonaws.com   80:30368/TCP   16m
     $ kubectl delete svc backend-service
     service "backend-service" deleted
+
+
+
+Some of the debugging steps when the node group start fails:
+
+
+
+
+
+
+    kubectl config get-contexts
+    aws eks describe-nodegroup --cluster-name k8man --nodegroup-name k8manng
+    aws eks update-kubeconfig --region us-east-2 --name k8man
+    kubectl config get-contexts
+    kubectl config delete-context arn:aws:eks:us-east-2:659725145702:cluster/k8test
+    kubectl config delete-context arn:aws:eks:us-west-2:659725145702:cluster/my-cluster
+    kubectl get node --context arn:aws:eks:us-east-2:659725145702:cluster/k8man
+    kubectl describe node --context arn:aws:eks:us-east-2:659725145702:cluster/k8man
+    kubectl describe node
+    kubectl get pods -n kube-system
+    kubectl logs -n kube-system aws-node-r85jd -c aws-node
+    kubectl get pods -n kube-system
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+    kubectl describe node
