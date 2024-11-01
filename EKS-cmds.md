@@ -123,6 +123,7 @@ Cleanup:
 
     aws eks list-addons --cluster-name k8cluster
     eksctl utils describe-addon-versions --kubernetes-version 1.30 | grep AddonName
+    aws eks describe-addon-versions --addon-name eks-pod-identity-agent --query "addons[].owner"
 
 **Describe add-ons:**
 
