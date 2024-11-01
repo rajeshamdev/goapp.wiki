@@ -101,12 +101,7 @@ Cleanup:
 
 
 
-Some of the debugging steps when the node group start fails:
-
-
-
-
-
+**Some of the debugging steps when the node group start fails:**
 
     kubectl config get-contexts
     aws eks describe-nodegroup --cluster-name k8man --nodegroup-name k8manng
