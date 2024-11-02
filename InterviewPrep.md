@@ -1,3 +1,33 @@
+
+1) Event driven architecrure. Event sources, event targets. S3, Lambda, SNS, SQS etc.
+
+2) How to debug multilayer microservices
+
+3) What are the REST APIs? What do you know about POST, PUT, PATCH?
+
+4) Can we create 2ndary index before the table creation? Why indexes? pros/cons
+
+5) Describe code coverage tools
+
+6) Describe in details about API Gateway
+
+7) Observability Tools
+
+8) ECS/EKS, how do you pick one of them?
+
+9) In AWS org, how do you achieve multiple accounts isolation ? Terraform namespace.
+
+10) What do you know about test driven coding
+
+11) code scanning tools
+
+12) Describe in detail CI/CD pipeline and tools in each stage.
+
+13) Dynamodb streams
+
+14) DB engines in AWS RDS.
+
+
 # Protecting AWS Root User:
 1. Use MFA (multi-factor authentication)
 2. Use IAM user instead of root user
