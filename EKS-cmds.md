@@ -1,4 +1,7 @@
 
+
+[Amazon EKS Best Practices Guide for Networking](https://aws.github.io/aws-eks-best-practices/networking/index/)
+
 **Create namespace:** Wait until the cluster is completely created.
 
     kubectl create namespace goapp
