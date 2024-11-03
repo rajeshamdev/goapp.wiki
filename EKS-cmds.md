@@ -136,10 +136,10 @@ Cleanup:
 
 **Managing Replica Sets:**
 
-   kubectl create -f replicationSet.yaml 
-   kubectl get replicasets
-   kubectl replace -f replicationSet.yaml 
-   kubectl get replicasets
+    kubectl create -f replicationSet.yaml 
+    kubectl get replicasets
+    kubectl replace -f replicationSet.yaml 
+    kubectl get replicasets
 
 
 
