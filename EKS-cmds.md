@@ -133,3 +133,14 @@ Cleanup:
 **Describe add-ons:**
 
     aws eks describe-addon-configuration --addon-name coredns --addon-version v1.11.3-eksbuild.1 --output json | jq .
+
+**Managing Replica Sets:**
+
+   kubectl create -f replicationSet.yaml 
+   kubectl get replicasets
+   kubectl replace -f replicationSet.yaml 
+   kubectl get replicasets
+
+
+
+
