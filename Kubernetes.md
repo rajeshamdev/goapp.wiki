@@ -1,7 +1,5 @@
 
-Kubernetes (aka K8s) is an open-source platform for automating containerized applications' deployment, scaling, and management.
-
-Containers are lightweight, portable, and contain everything an application needs to run, but managing containers at scale across many machines can be complex - Kubernetes simplifies the process by orchestrating (coordinating) containers, ensuring they are running, properly scaled, and maintained across a cluster.
+Kubernetes (aka K8s) is an open-source platform for automating containerized applications' deployment, scaling, and management. Containers are lightweight, portable, and contain everything an application needs to run, but managing containers at scale across many machines can be complex - Kubernetes simplifies the process by orchestrating (coordinating) containers, ensuring they are running, properly scaled, and maintained across a cluster.
 
 1. **Service discovery and load balancing**: k8 can expose container using DNS name or using their own IP address. If traffic to a container is high, k8 is able to load balance and distribute network traffic so the deployment is stable.
 
