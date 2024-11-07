@@ -207,6 +207,45 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
 
     
     
+**Rollout practice**:
 
+    kubectl delete deployment myapp-deployment
+    kubectl create -f deployment.yaml --record
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl rollout history deployment/myapp-deployment
 
+    Edit the deployment and set the image:
 
+    kubectl edit deployment myapp-deployment --record
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl rollout history deployment/myapp-deployment
+    kubectl describe deployment/myapp-deployment
+
+    Set the image on the command line:
+
+    kubectl set image deployment myapp-deployment nginx-container=nginx:1.27.2-perl --record
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl rollout history deployment/myapp-deployment
+    kubectl get pods
+    kubectl describe pods
+
+    Undo the deployment: 
+
+    kubectl rollout undo deployment/myapp-deployment
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl rollout history deployment/myapp-deployment
+    kubectl describe pods
+    kubectl rollout history deployment/myapp-deployment
+    kubectl edit deployment myapp-deployment --record
+    kubectl get pods
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl get pods
+    kubectl describe pod myapp-deployment-5748b76c76-7khz6
+    kubectl get deployment/myapp-deployment
+    kubectl get pods
+    kubectl rollout history deployment/myapp-deployment
+    kubectl rollout undo deployment/myapp-deployment
+    kubectl rollout status deployment/myapp-deployment 
+    kubectl rollout history deployment/myapp-deployment
+    kubectl get pods
+    kubectl describe deployment/myapp-deployment
