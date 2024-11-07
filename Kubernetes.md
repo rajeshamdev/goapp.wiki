@@ -1,4 +1,6 @@
 
+# Overview
+
 Kubernetes (aka K8s) is an open-source platform for automating containerized applications' deployment, scaling, and management. Containers are lightweight, portable, and contain everything an application needs to run, but managing containers at scale across many machines can be complex - Kubernetes simplifies the process by orchestrating (coordinating) containers, ensuring they are running, properly scaled, and maintained across a cluster.
 
 1. **Service discovery and load balancing**: k8 can expose container using DNS name or using their own IP address. If traffic to a container is high, k8 is able to load balance and distribute network traffic so the deployment is stable.
@@ -99,3 +101,46 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
 * **Prometheus**: A monitoring tool commonly used with Kubernetes to collect metrics and monitor cluster health.
 
 * **Istio**: A service mesh that manages microservices' traffic, security, and monitoring.
+
+
+# eks and kubectl
+
+**Update cluster name in local config where kubectl is being executed:**
+
+    aws eks update-kubeconfig --region <your-region> --name <your-cluster-name>
+    aws eks list-clusters
+    aws eks describe-cluster --name <cluster-name>
+    aws eks describe-cluster --name k8cluster --query 'cluster.status'
+
+**Create node group (worker nodes):**
+
+    aws eks create-nodegroup --cluster-name k8cluster \
+    --nodegroup-name k8nodes \
+    --node-role arn:aws:I am::<ACCOUNT_ID>:role/eksClusterRole \
+    --subnets subnet-033a854d318ae79af subnet-0eae129b47376bd06 \
+    --scaling-config minSize=1,maxSize=2,desiredSize=1  \
+    --instance-types t2.medium \
+    --region us-east-2
+
+    aws eks describe-nodegroup --cluster-name k8cluster --nodegroup-name k8nodes (--query 'nodegroup.status')
+
+    I ran into issue like this: Ec2SubnetInvalidConfiguration
+    One or more Amazon EC2 Subnets of [subnet-033a854d318ae79af, subnet-0eae129b47376bd06] for node group k8nodes does not
+    automatically assign public IP addresses to instances launched into it. If you want your instances to be assigned a
+    public IP address, then you need to enable auto-assign public IP address for the subnet. See IP addressing in VPC
+    guide: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#subnet-public-ip
+
+
+    if it fails, update subnet settings. Delete the failed cluster and create it again:
+    aws eks delete-nodegroup --cluster-name k8cluster --nodegroup-name k8nodes
+    
+
+**List Add-ons:**
+
+    aws eks list-addons --cluster-name k8cluster
+    eksctl utils describe-addon-versions --kubernetes-version 1.30 | grep AddonName
+    aws eks describe-addon-versions --addon-name eks-pod-identity-agent --query "addons[].owner"
+
+**Describe add-ons:**
+
+    aws eks describe-addon-configuration --addon-name coredns --addon-version v1.11.3-eksbuild.1 --output json | jq .
