@@ -144,3 +144,57 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
 **Describe add-ons:**
 
     aws eks describe-addon-configuration --addon-name coredns --addon-version v1.11.3-eksbuild.1 --output json | jq .
+
+**kubectl config get-contexts**:
+
+    kubectl config get-contexts
+    kubectl config delete-context arn:aws:eks:us-east-2:<AWS_CCOUNT>:cluster/k8test
+    kubectl config -h
+    kubectl get node --context arn:aws:eks:us-east-2:<AWS_CCOUNT>:cluster/k8man
+    kubectl describe node --context arn:aws:eks:us-east-2:<AWS_ACCOUNT>:cluster/k8man
+
+**Deployment**:
+
+    kubectl apply -f goapp-deply.yaml
+    kubectl get pods
+    kubectl get node
+    kubectl get rs
+    kubectl get deployments
+    kubectl get svc
+    kubectl get ing
+    kubectl get svcs,nodes,pods,deployments,rs
+    kubectl get svc,nodes,pods,deployments,rs
+    kubectl get all
+    kubectl describe pod <podname>
+    kubectl logs goapp-deployment-54496cdb6f-c578f -n goapp
+    kubectl delete deployment <name>
+
+    Debugging tips:
+    kubectl get pods -n kube-system
+    kubectl logs -n kube-system aws-node-r85jd -c aws-node
+    kubectl get pods -n kube-system
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+    kubectl describe node
+
+**Create namespace:** Wait until the cluster is completely created.
+
+    kubectl create namespace goapp
+    kubectl get namespaces
+    NAME               STATUS   AGE
+    amazon-guardduty   Active   2m46s
+    default            Active   12m
+    goapp              Active   66s
+    kube-node-lease    Active   12m
+    kube-public        Active   12m
+    kube-system        Active   12m
+
+
+[Amazon EKS Best Practices Guide for Networking](https://aws.github.io/aws-eks-best-practices/networking/index/)
+
+[Troubleshooting Tips](https://github.com/aws/amazon-vpc-cni-k8s/blob/master/docs/troubleshooting.md)
+
+    
+    
+
+
+
