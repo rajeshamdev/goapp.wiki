@@ -155,14 +155,26 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
 
 **Deployment**:
 
-    kubectl apply -f goapp-deply.yaml
+    Update:
+      kubectl apply -f goapp-deply.yaml
+      kubectl set image deployment/<name> nginx=nginx:1.9.1
+
+    Get:
+    kubectl get deployments
+
+    Status:
+    kubectl rollout status deployment/<name>
+    kubectl rollout history deployment/<name>
+
+    Rollback:
+    kubectl rollout undo deployment/<name>
+
     kubectl get pods
     kubectl get node
     kubectl get rs
     kubectl get deployments
     kubectl get svc
     kubectl get ing
-    kubectl get svcs,nodes,pods,deployments,rs
     kubectl get svc,nodes,pods,deployments,rs
     kubectl get all
     kubectl describe pod <podname>
