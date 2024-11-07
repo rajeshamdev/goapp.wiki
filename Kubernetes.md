@@ -32,7 +32,7 @@ Kubernetes (aka K8s) is an open-source platform for automating containerized app
 
 * **Node**: A machine (physical or virtual) in the Kubernetes cluster that runs containers. It can be a worker node (which runs applications) or a master node (which manages the cluster).
 
-* **Cluster**: A set of nodes that run Kubernetes and manage the application workloads across those nodes. A Kubernetes cluster has a control plane (manages cluster state) and worker nodes (where application containers run).
+* **Cluster**: A Kubernetes cluster has a control plane (manages cluster state) and worker nodes (where application containers run).
 
 * **Deployment**: A higher-level controller that manages the lifecycle of pods and ensures a desired state for applications (e.g., number of replicas, container image version, etc.). It automatically manages the creation and rolling updates of ReplicaSets and Pods. With Deployments, you can roll back to previous versions, pause or resume updates, and more. It supports rolling updates, where new versions of your application can be deployed gradually to ensure zero downtime.
 
@@ -48,9 +48,9 @@ Kubernetes (aka K8s) is an open-source platform for automating containerized app
 
 **Architecture Overview**
 
-k8 consists of control plan and a cluster (set of worker machines, called nodes, that run containerized applications).
+A Kubernetes cluster has a control plane (manages cluster state) and worker nodes (where application containers run).
 
-The control plan manages the worker nodes and the pods in the cluster. In a production environment, control plane runs on multiple machines and a cluster runs multiple nodes, providing fault tolerance and HA (high availability).
+The control plan manages the worker nodes and the pods in the cluster. In a production environment, control plane runs on multiple machines, providing fault tolerance and HA (high availability).
 
 **Control plane components**
 
@@ -69,7 +69,7 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
 1. **cloud-controller-manager**: Implements cloud-specific control logic.
 
 
-**Node Components**
+**Worker Node Components**
 
 1. **kubelet**: An agent that runs on each node in the cluster. It makes sure that containers are running in a pod. It takes a set of PodSpecs and ensures containers described in those PodSets are running and healthy.
 
@@ -88,28 +88,14 @@ The control plan manages the worker nodes and the pods in the cluster. In a prod
 [Installing Kubernetes](https://ubuntu.com/kubernetes/install)
 
 
-4. Kubernetes Components
-The Kubernetes architecture consists of several key components:
+**Kubernetes Ecosystem**
 
-Control Plane:
-
-API Server: The interface to interact with the cluster. It validates and processes requests (e.g., from kubectl or other tools).
-Controller Manager: Ensures that the cluster’s desired state matches the actual state. Controllers like ReplicaSet and Deployment controllers run here.
-Scheduler: Decides which nodes should run newly created pods based on resource availability and constraints.
-etcd: A distributed key-value store that holds all cluster data and state, such as the configuration of pods, deployments, and services.
-Worker Nodes:
-
-Kubelet: An agent running on each node that ensures containers are running in pods as expected.
-Kube Proxy: Maintains network rules for pods, enabling communication within the cluster and with external resources.
-Container Runtime: The software responsible for running containers (e.g., Docker, containerd).
-5. Use Cases for Kubernetes
-Microservices: Kubernetes is ideal for managing microservices-based architectures, where each service runs in a container.
-CI/CD Pipelines: Kubernetes automates the deployment and scaling of applications, making it easier to build continuous integration and delivery pipelines.
-Cloud-Native Applications: Kubernetes supports cloud-native applications that are designed to run in containers across distributed infrastructure.
-6. Kubernetes Ecosystem
 Kubernetes has a rich ecosystem with many supporting tools and services, including:
 
-Helm: A package manager for Kubernetes that helps you define, install, and upgrade Kubernetes applications.
-Kubectl: The command-line interface to interact with Kubernetes clusters.
-Prometheus: A monitoring tool commonly used with Kubernetes to collect metrics and monitor cluster health.
-Istio: A service mesh that manages microservices' traffic, security, and monitoring.
+* **Helm**: A package manager for Kubernetes that helps you define, install, and upgrade Kubernetes applications.
+
+* **kubectl**: The command-line interface to interact with Kubernetes clusters.
+
+* **Prometheus**: A monitoring tool commonly used with Kubernetes to collect metrics and monitor cluster health.
+
+* **Istio**: A service mesh that manages microservices' traffic, security, and monitoring.
