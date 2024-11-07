@@ -103,7 +103,7 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
 * **Istio**: A service mesh that manages microservices' traffic, security, and monitoring.
 
 
-# eks and kubectl
+# eks and kubectl practice
 
 **Update cluster name in local config where kubectl is being executed:**
 
