@@ -45,6 +45,49 @@ Kubernetes (aka K8s) is an open-source platform for automating containerized app
 * **Ingress**: Manages external HTTP(S) access to the services in a cluster, typically used for load balancing and routing traffic based on URL paths or hostnames.
 
 
+
+**Architecture Overview**
+
+k8 consists of control plan and a cluster (set of worker machines, called nodes, that run containerized applications).
+
+The control plan manages the worker nodes and the pods in the cluster. In a production environment, control plane runs on multiple machines and a cluster runs multiple nodes, providing fault tolerance and HA (high availability).
+
+**Control plane components**
+
+1. **kube-apiserver**: It exposes the k8 API. It is the front-end for the k8 control plane. It is designed to scale horizontally. You can run several instances of kube-apiserver and balance traffic between them.
+
+1. **etcd**: Consistent and highly-available key value store for all cluster data.
+
+1. **kube-scheduler**: it watches for newly created pods with no assigned node, and selects a node for them to run on.
+
+1. **kube-controller-manager**: this component runs controller processes. There are many different types of controllers. Some examples of them are:
+     * Node controller: Responsible for noticing and responding when nodes go down.
+     * Job controller: Watches for Job objects that represent one-off tasks, then creates Pods to run those tasks to completion.
+     * EndpointSlice controller: Populates EndpointSlice objects (to provide a link between Services and Pods).
+     * ServiceAccount controller: Create default ServiceAccounts for new namespaces.
+
+1. **cloud-controller-manager**: Implements cloud-specific control logic.
+
+
+**Node Components**
+
+1. **kubelet**: An agent that runs on each node in the cluster. It makes sure that containers are running in a pod. It takes a set of PodSpecs and ensures containers described in those PodSets are running and healthy.
+
+1. **kube-proxy**: network-proxy that runs on each node in your cluster.
+
+1. **container runtime**: It is responsible for managing the execution and lifecycle of containers within k8 environment. Supports container runtimes such as contained, CRI-O and others.
+
+1. Addons: Addons use Kubernetes resources ([DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset), [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), etc) to implement cluster features. Because these are providing cluster-level features, namespaced resources for addons belong within the kube-system namespace.
+
+    * DNS
+    * Web UI
+    * container resource monitoring
+    * cluster-level monitoring
+    * Network plugins
+
+[Installing Kubernetes](https://ubuntu.com/kubernetes/install)
+
+
 4. Kubernetes Components
 The Kubernetes architecture consists of several key components:
 
