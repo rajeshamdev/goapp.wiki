@@ -38,20 +38,15 @@ Containers are lightweight, portable, and contain everything an application need
 
 * **Deployment**: A higher-level controller that manages the lifecycle of pods and ensures a desired state for applications (e.g., number of replicas, container image version, etc.). It automatically manages the creation and rolling updates of ReplicaSets and Pods. With Deployments, you can roll back to previous versions, pause or resume updates, and more. It supports rolling updates, where new versions of your application can be deployed gradually to ensure zero downtime.
 
-Service: An abstraction that defines a logical set of pods and provides a stable endpoint (IP address or DNS name) to access them, often used for load balancing.
+* **Service**: An abstraction that defines a logical set of pods and provides a stable endpoint (IP address or DNS name) to access them, often used for load balancing.
 
-ReplicaSet: Ensures a specified number of identical pods are running. If a pod fails, a ReplicaSet automatically replaces it to maintain the desired number of replicas.
+* **ReplicaSet**: Ensures a specified number of identical pods are running. If a pod fails, a ReplicaSet automatically replaces it to maintain the desired number of replicas.
 
-Namespace: A way to divide cluster resources into separate environments (like dev, staging, prod) for better organization and isolation.
+* **Namespace**: A way to divide cluster resources into separate environments (like dev, staging, prod) for better organization and isolation.
 
-Ingress: Manages external HTTP(S) access to the services in a cluster, typically used for load balancing and routing traffic based on URL paths or hostnames.
+* **Ingress**: Manages external HTTP(S) access to the services in a cluster, typically used for load balancing and routing traffic based on URL paths or hostnames.
 
-3. Benefits of Kubernetes
-Scalability: Kubernetes can automatically scale applications up or down based on resource usage or load.
-Self-Healing: If a container or pod fails, Kubernetes will automatically restart or reschedule it to another node to maintain desired application availability.
-Declarative Configuration: You declare the desired state for your application, and Kubernetes automatically manages the deployment, scaling, and configuration to maintain that state.
-Portability: Kubernetes runs on various environments, including on-premises data centers, public clouds (AWS, GCP, Azure), and hybrid environments. It abstracts away the underlying infrastructure.
-Rolling Updates & Rollbacks: Kubernetes can handle application updates in a way that doesn’t cause downtime by gradually replacing containers. If something goes wrong, it can roll back to the previous version.
+
 4. Kubernetes Components
 The Kubernetes architecture consists of several key components:
 
