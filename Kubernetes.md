@@ -249,3 +249,12 @@ Kubernetes has a rich ecosystem with many supporting tools and services, includi
     kubectl rollout history deployment/myapp-deployment
     kubectl get pods
     kubectl describe deployment/myapp-deployment
+
+Edit grafana datasource:
+
+    kubectl get configmap -n prometheus | grep grafana
+    kubectl get configmap stable-kube-prometheus-sta-grafana-datasource -n prometheus -o yaml
+    kubectl edit configmap stable-kube-prometheus-sta-grafana-datasource -n prometheus
+    kubectl rollout restart deployment stable-grafana -n prometheus
+
+
