@@ -25,3 +25,9 @@ DynamoDB has some built-in data types that can be used when storing information.
 1. **Set type**: This type of field is a set of scalar types. Their type can be string, number, or binary. The size of a set can be up to 400 KB.
 
 
+**Local Secondary Index (LSI)**
+
+
+**Gocal Secondary Index (GSI)**
+
+
