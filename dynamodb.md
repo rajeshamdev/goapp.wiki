@@ -12,3 +12,16 @@ DynamoDB is a powerful database that stores information without creating relatio
 1. **Attributes**: They represent the columns that each record has.
 1. **Partition key**: These act as the identifier of a record and have to be unique across all tables.
 1. **Sort key**: This key is optional and, as its name suggests, allows us to sort the information stored in our table.
+
+
+**Supported data types in DynamoDB**
+
+DynamoDB has some built-in data types that can be used when storing information. Those types are divided into three big groups that have their own subtypes. The three big groups of data types are:
+
+1. **Document types**: These types of fields can store JSON documents. It’s important to consider that these fields can store documents up to 400 KB.
+
+1. **Scalar types**: These types of fields only store one value. For example, a string, a number and so on.
+
+1. **Set type**: This type of field is a set of scalar types. Their type can be string, number, or binary. The size of a set can be up to 400 KB.
+
+
