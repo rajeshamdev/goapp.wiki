@@ -11,7 +11,7 @@ DynamoDB is a powerful database that stores information without creating relatio
 1. **Items**: These are the records that are stored.
 1. **Attributes**: They represent the columns that each record has.
 1. **Partition key**: These act as the identifier of a record and have to be unique across all tables.
-1. **Sort key**: This key is optional and, as its name suggests, allows us to sort the information stored in our table.
+1. **Sort key**: This key is optional and, as its name suggests, allows us to sort the information stored in our table. Sort keys organize repeated primary keys
 
 
 **Supported data types in DynamoDB**
