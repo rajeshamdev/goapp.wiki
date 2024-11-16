@@ -47,3 +47,144 @@ Cost | Generally lower cost than GSI because it uses the same partition key | Hi
 
 
 
+
+
+In Amazon DynamoDB, **RCU (Read Capacity Units)** and **WCU (Write Capacity Units)** are terms used to describe the **throughput capacity** of a DynamoDB table. They define how much read and write traffic the table can handle per second, and how much it will cost in terms of provisioned throughput.
+
+Here's a detailed explanation of both RCU and WCU, with examples:
+
+---
+
+### **1. Read Capacity Units (RCU)**
+
+**RCU** determines the amount of read throughput your table can handle. It is used when you read data from a DynamoDB table.
+
+#### **Basic Rule:**
+- **1 RCU = 1 strongly consistent read per second** for an item up to **4 KB** in size.
+- **1 RCU = 2 eventually consistent reads per second** for an item up to **4 KB** in size.
+
+This means that if you read items from DynamoDB, you'll be consuming read capacity based on:
+- Whether the read is **strongly consistent** or **eventually consistent**.
+- The **size** of the item being read.
+
+#### **Strongly Consistent Reads**:
+When you perform a strongly consistent read, DynamoDB ensures that the data returned is the most up-to-date version. This consumes more read capacity than an eventually consistent read.
+
+#### **Eventually Consistent Reads**:
+With eventually consistent reads, DynamoDB may return data that is slightly stale (i.e., it may not reflect the most recent changes), but this is typically faster and consumes less capacity.
+
+---
+
+### **Example of RCU Usage:**
+
+Assume you have a table with the following setup:
+
+- Each item is 4 KB in size.
+- You are performing **strongly consistent** reads.
+
+#### **Case 1: Strongly Consistent Read**
+1. **Item Size**: 4 KB
+2. **Read Type**: Strongly consistent
+3. **RCU Consumed**: 1 RCU per read
+
+If you perform **10 strongly consistent reads** of 4 KB items per second, the total RCU consumption per second would be:
+- **10 reads * 1 RCPU per read = 10 RCPU (Read Capacity Units)**.
+
+#### **Case 2: Eventually Consistent Read**
+1. **Item Size**: 4 KB
+2. **Read Type**: Eventually consistent
+3. **RCU Consumed**: 0.5 RCPU per read (since 2 eventually consistent reads consume 1 RCPU)
+
+If you perform **10 eventually consistent reads** of 4 KB items per second, the total RCPU consumption per second would be:
+- **10 reads * 0.5 RCPU per read = 5 RCPU**.
+
+---
+
+### **2. Write Capacity Units (WCU)**
+
+**WCU** determines the amount of write throughput your table can handle. It is used when you write data to a DynamoDB table.
+
+#### **Basic Rule:**
+- **1 WCU = 1 write per second** for an item up to **1 KB** in size.
+
+If the item is larger than 1 KB, the number of WCUs consumed will increase. Specifically:
+- For an item that is 2 KB in size, it will consume **2 WCUs** per write.
+- For an item that is 3 KB in size, it will consume **3 WCUs** per write, and so on.
+
+#### **Example of WCU Usage:**
+
+Assume the following setup:
+
+- Each item is 2 KB in size.
+- You are writing data (using a **PutItem** operation).
+
+#### **Case 1: Write Item of 2 KB**
+1. **Item Size**: 2 KB
+2. **Write Type**: Standard write
+3. **WCU Consumed**: 2 WCUs per write (since each item is 2 KB)
+
+If you perform **5 writes per second** of 2 KB items, the total WCU consumption per second would be:
+- **5 writes * 2 WCUs per write = 10 WCUs**.
+
+#### **Case 2: Write Item of 3 KB**
+1. **Item Size**: 3 KB
+2. **Write Type**: Standard write
+3. **WCU Consumed**: 3 WCUs per write (since each item is 3 KB)
+
+If you perform **5 writes per second** of 3 KB items, the total WCU consumption per second would be:
+- **5 writes * 3 WCUs per write = 15 WCUs**.
+
+---
+
+### **Provisioned vs. On-Demand Capacity Mode:**
+
+In DynamoDB, you can choose between two modes for capacity:
+
+1. **Provisioned Mode**:
+   - You specify the number of RCUs and WCUs your table will use. DynamoDB will ensure that these capacity units are available.
+   - If your table exceeds the provisioned capacity (either due to high read or write traffic), the requests may be throttled.
+   - Example: If you provision 20 RCU and 30 WCU for your table, it will handle up to 20 strongly consistent reads or 40 eventually consistent reads, and up to 30 writes per second.
+
+2. **On-Demand Mode**:
+   - DynamoDB automatically adjusts capacity to handle your workload. You don't need to manually specify RCU or WCU.
+   - This mode is ideal for workloads where traffic is unpredictable or variable.
+   - DynamoDB automatically scales based on actual usage and charges you per request rather than for provisioned capacity.
+
+---
+
+### **How to Calculate Your Capacity Needs:**
+
+Here’s how you can calculate how much RCU and WCU you need based on your expected workload:
+
+1. **For Read Capacity Units (RCU)**:
+   - If each item is 4 KB and you plan to perform **100 strongly consistent reads per second**, you need **100 RCUs**.
+   - If each item is 4 KB and you plan to perform **100 eventually consistent reads per second**, you need **50 RCUs** (because two eventually consistent reads consume one RCPU).
+
+2. **For Write Capacity Units (WCU)**:
+   - If each item is 2 KB and you plan to perform **50 writes per second**, you need **100 WCUs** (because each 2 KB item consumes 2 WCUs per write).
+
+---
+
+### **Example Scenario**:
+
+Suppose you have an online shopping application where:
+- Users place orders (which are 2 KB items).
+- You expect to handle **500 writes per second** for orders.
+- You also expect **1000 reads per second** of order details, where each read is a **strongly consistent** read.
+
+**Provisioned Capacity Estimate**:
+- For **writes**: 500 writes per second * 2 WCUs per write (for 2 KB items) = **1000 WCUs**.
+- For **reads**: 1000 reads per second * 1 RCPU per read (for strongly consistent reads of 4 KB items) = **1000 RCUs**.
+
+So, you'd provision **1000 WCUs** and **1000 RCUs** to handle the estimated load.
+
+---
+
+### **Conclusion**:
+
+- **RCU** is for the read throughput, and you get different capacity units based on whether you use strongly consistent or eventually consistent reads and the size of your items.
+- **WCU** is for the write throughput, and it depends on the size of the item being written.
+
+If your workload is variable, consider using **On-Demand mode**, where DynamoDB automatically adjusts capacity. However, if you want more predictable cost control, **Provisioned mode** with carefully calculated RCU and WCU values is the way to go.
+
+
