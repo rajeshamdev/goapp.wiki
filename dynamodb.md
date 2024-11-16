@@ -47,7 +47,7 @@ Cost | Generally lower cost than GSI because it uses the same partition key | Hi
 
 
 
-
+# RCU and WCU
 
 In Amazon DynamoDB, **RCU (Read Capacity Units)** and **WCU (Write Capacity Units)** are terms used to describe the **throughput capacity** of a DynamoDB table. They define how much read and write traffic the table can handle per second, and how much it will cost in terms of provisioned throughput.
 
